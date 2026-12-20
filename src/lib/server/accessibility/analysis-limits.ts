@@ -1,0 +1,10 @@
+export const MAX_ACCESSIBILITY_PAGE_TIME_MS = 8_000;
+export const MAX_ACCESSIBILITY_SCAN_TIME_MS = 60_000;
+export const MAX_RULE_RESULTS_PER_PAGE = 100;
+export const MAX_FINDINGS_PER_SCAN = 250;
+export const MAX_INCOMPLETE_PER_SCAN = 250;
+export const MAX_PASSES_PER_SCAN = 1_000;
+export const MAX_NODES_PER_RULE = 5;
+export const MAX_NODE_HTML_LENGTH = 512;
+export const MAX_SELECTORS_PER_NODE = 5;
+export const MAX_SELECTOR_LENGTH = 256;

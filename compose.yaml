@@ -1,0 +1,95 @@
+services:
+  egress-gateway:
+    image: accesslens-egress-gateway:0.1.0
+    build:
+      context: .
+      dockerfile: services/egress-gateway/Dockerfile
+    profiles: ["browser-worker"]
+    environment:
+      BROWSER_GATEWAY_HMAC_KEY: ${BROWSER_GATEWAY_HMAC_KEY:?Set BROWSER_GATEWAY_HMAC_KEY in .env}
+      BROWSER_GATEWAY_PORT: "3128"
+    networks:
+      browser-internal:
+        ipv4_address: 172.29.55.2
+      gateway-egress: {}
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m,uid=10001,gid=10001,mode=1777
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    cpus: 0.5
+    mem_limit: 256m
+    init: true
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3128/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 3s
+    restart: unless-stopped
+
+  browser-worker:
+    image: accesslens-browser-worker:0.1.0
+    build:
+      context: .
+      dockerfile: services/browser-worker/Dockerfile
+    profiles: ["browser-worker"]
+    depends_on:
+      egress-gateway:
+        condition: service_healthy
+    environment:
+      BROWSER_WORKER_PORT: "3102"
+      BROWSER_WORKER_AUTH_TOKEN: ${BROWSER_WORKER_AUTH_TOKEN:?Set BROWSER_WORKER_AUTH_TOKEN in .env}
+      BROWSER_GATEWAY_URL: http://egress-gateway:3128
+    ports:
+      - "127.0.0.1:3102:3102"
+    networks:
+      - browser-internal
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=512m,uid=10001,gid=10001,mode=1777
+    shm_size: 1gb
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    cpus: 1.5
+    mem_limit: 2g
+    init: true
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3102/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  browser-egress-probe:
+    image: node:24.21.0-bookworm-slim
+    profiles: ["browser-security-test"]
+    command: ["node", "/probe/direct-egress-probe.mjs"]
+    volumes:
+      - ./services/browser-worker/tests/direct-egress-probe.mjs:/probe/direct-egress-probe.mjs:ro
+    networks:
+      - browser-internal
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 32
+    mem_limit: 128m
+
+networks:
+  browser-internal:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.29.55.0/28
+  gateway-egress: {}

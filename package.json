@@ -1,0 +1,41 @@
+{
+  "name": "accesslens",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "description": "Open-source website accessibility auditing platform with multi-page crawling.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test:crawler": "tsc -p tsconfig.crawler-tests.json && node node_modules/.cache/accesslens-crawler-tests/tests/crawler.test.js",
+    "test:accessibility": "tsc -p tsconfig.accessibility-tests.json && node --conditions=react-server node_modules/.cache/accesslens-accessibility-tests/tests/accessibility.test.js",
+    "test:persistence": "tsc -p tsconfig.persistence-tests.json && node --conditions=react-server node_modules/.cache/accesslens-persistence-tests/tests/persistence.test.js",
+    "test:browser-worker": "node --test services/browser-worker/test/worker.test.mjs services/egress-gateway/test/gateway.test.mjs && tsc -p tsconfig.browser-worker-tests.json && node --conditions=react-server node_modules/.cache/accesslens-browser-worker-tests/tests/browser-worker-client.test.js"
+  },
+  "dependencies": {
+    "axe-core": "^4.14.1",
+    "lucide-react": "^0.468.0",
+    "next": "^15.1.0",
+    "next-themes": "^0.4.4",
+    "playwright": "^1.66.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.17.0",
+    "eslint-config-next": "^15.1.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2"
+  }
+}

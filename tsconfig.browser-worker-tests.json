@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "noEmit": false,
+    "noEmitOnError": true,
+    "incremental": false,
+    "composite": false,
+    "rootDir": ".",
+    "outDir": "./node_modules/.cache/accesslens-browser-worker-tests"
+  },
+  "files": [
+    "src/lib/server/browser-worker/client-core.ts",
+    "src/lib/server/persistence/scan-id.ts",
+    "tests/browser-worker-client.test.ts"
+  ],
+  "include": [],
+  "exclude": ["node_modules"]
+}

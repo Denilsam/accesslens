@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: 246 247 249;
+  --foreground: 24 30 39;
+  --card: 255 255 255;
+  --muted: 104 112 125;
+  --border: 229 232 237;
+  --accent: 79 70 229;
+  --accent-soft: 238 237 255;
+  --success: 18 132 95;
+  --warning: 180 111 19;
+  --danger: 196 58 61;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: 15 18 24;
+  --foreground: 235 238 243;
+  --card: 22 26 34;
+  --muted: 154 162 175;
+  --border: 43 49 60;
+  --accent: 147 139 255;
+  --accent-soft: 42 39 69;
+  --success: 61 190 144;
+  --warning: 240 182 91;
+  --danger: 247 117 117;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid rgb(var(--accent) / 0.65);
+  outline-offset: 2px;
+}
+
+@layer utilities {
+  .bg-app { background: rgb(var(--background)); }
+  .bg-card { background: rgb(var(--card)); }
+  .text-app { color: rgb(var(--foreground)); }
+  .text-muted { color: rgb(var(--muted)); }
+  .border-border { border-color: rgb(var(--border)); }
+  .text-accent { color: rgb(var(--accent)); }
+  .bg-accent-soft { background: rgb(var(--accent-soft)); }
+  .text-success { color: rgb(var(--success)); }
+  .text-warning { color: rgb(var(--warning)); }
+  .text-danger { color: rgb(var(--danger)); }
+  .bg-success-soft { background: rgb(var(--success) / 0.1); }
+  .bg-warning-soft { background: rgb(var(--warning) / 0.1); }
+  .bg-danger-soft { background: rgb(var(--danger) / 0.1); }
+}
+
+.theme-button {
+  display: inline-flex;
+  height: 30px;
+  width: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  color: rgb(var(--muted));
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.theme-button:hover {
+  background: rgb(var(--accent-soft));
+  color: rgb(var(--foreground));
+}
+
+.theme-button-active {
+  background: rgb(var(--accent-soft));
+  color: rgb(var(--accent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

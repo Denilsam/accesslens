@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+.data
+.env
+.env.*
+!.env.example
+coverage
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

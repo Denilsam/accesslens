@@ -1,0 +1,26 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "noEmit": false,
+    "noEmitOnError": true,
+    "incremental": false,
+    "composite": false,
+    "rootDir": ".",
+    "outDir": "./node_modules/.cache/accesslens-accessibility-tests"
+  },
+  "files": [
+    "src/types/dashboard.ts",
+    "src/types/accessibility.ts",
+    "src/lib/server/crawler/crawl-types.ts",
+    "src/lib/server/crawler/crawl-limits.ts",
+    "src/lib/server/accessibility/analysis-limits.ts",
+    "src/lib/server/accessibility/result-normalizer.ts",
+    "src/lib/server/accessibility/analysis-runner.ts",
+    "src/lib/server/accessibility/axe-analyzer.ts",
+    "tests/accessibility.test.ts"
+  ],
+  "include": [],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "noEmit": false,
+    "noEmitOnError": true,
+    "incremental": false,
+    "composite": false,
+    "rootDir": ".",
+    "outDir": "./node_modules/.cache/accesslens-crawler-tests"
+  },
+  "files": [
+    "src/lib/server/crawler/crawl-api-access.ts",
+    "src/lib/server/crawler/crawl-limits.ts",
+    "src/lib/server/crawler/crawl-types.ts",
+    "src/lib/server/crawler/url-validator.ts",
+    "src/lib/server/crawler/safe-http.ts",
+    "src/lib/server/crawler/robots.ts",
+    "src/lib/server/crawler/crawler-engine.ts",
+    "tests/crawler.test.ts"
+  ],
+  "include": [],
+  "exclude": ["node_modules"]
+}
